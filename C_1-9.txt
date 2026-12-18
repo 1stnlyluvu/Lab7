@@ -1,0 +1,196 @@
+C • Условия и циклы
+Каждую программу копируй отдельно от #include до последней закрывающей скобки.
+
+№1. Кратность
+
+#include <stdio.h>
+
+int main(void)
+{
+    int a, b;
+    if (scanf("%d %d", &a, &b) != 2 || b == 0)
+        printf("error");
+    else if (b == -1 || a % b == 0)
+        printf("yes");
+    else
+        printf("no");
+    return 0;
+}
+
+№2. Значения переменных
+
+Строка     x      y
+7         10      5
+8         10     15
+9        160     16  (предполагаемый ответ теста)
+
+В строке 9 выражение x = x++ * ++y дважды изменяет x без заданного
+порядка. В C поведение не определено. Для результата 160 и 16
+достаточно написать x = x * ++y;
+
+№3. Чётность
+
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    if (scanf("%d", &n) != 1) return 1;
+    if (n % 2 == 0)
+        printf("even");
+    else
+        printf("odd");
+    return 0;
+}
+
+№4. Квадраты и кубы от 0 до n включительно
+
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    if (scanf("%d", &n) != 1) return 1;
+    int step = (n < 0) ? -1 : 1;
+
+    printf("number\tsquare\tcube\n");
+    for (long long i = 0; ; i += step)
+    {
+        printf("%lld\t%lld\t%lld\n", i, i*i, i*i*i);
+        if (i == n) break;
+    }
+    return 0;
+}
+
+№5. Тип переменной и формат вывода в printf
+
+Константа      Тип       Формат
+12             int       %d
+0x3            int       %x
+'C'            char      %c
+2.34E07        double    %E
+'\040'         char      %c
+7.0            double    %f
+6L             long      %ld
+6.0f           float     %f
+0x5.b6p12      double    %a
+
+Для символов указан тип переменной char. Сами константы 'C' и '\040'
+в C имеют тип int. Для вывода 0x3 через %x используют (unsigned int)0x3.
+
+№6. Максимум, минимум и количество их вхождений
+
+#include <stdio.h>
+
+int main(void)
+{
+    int x, max, min;
+    int countMax = 1, countMin = 1;
+    if (scanf("%d", &x) != 1) return 1;
+    max = min = x;
+
+    for (int i = 1; i < 5; i++)
+    {
+        if (scanf("%d", &x) != 1) return 1;
+        if (x > max)
+        {
+            max = x;
+            countMax = 1;
+        }
+        else if (x == max)
+            countMax++;
+
+        if (x < min)
+        {
+            min = x;
+            countMin = 1;
+        }
+        else if (x == min)
+            countMin++;
+    }
+    printf("%d %d\n%d %d\n", max, min, countMax, countMin);
+    return 0;
+}
+
+№7. Палиндром
+
+#include <stdio.h>
+
+int main(void)
+{
+    long long n, temp;
+    unsigned long long reverse = 0;
+    if (scanf("%lld", &n) != 1) return 1;
+    temp = n;
+    while (temp > 0)
+    {
+        reverse = reverse * 10 + temp % 10;
+        temp /= 10;
+    }
+    if (reverse == (unsigned long long)n)
+        printf("yes");
+    else
+        printf("no");
+    return 0;
+}
+
+№8. Полый квадрат или ромб
+
+#include <stdio.h>
+
+int main(void)
+{
+    int type, n;
+    if (scanf("%d %d", &type, &n) != 2 || n < 1) return 1;
+
+    if (type == 1)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j < n; j++)
+            {
+                if (i == 0 || i == n-1 || j == 0 || j == n-1)
+                    putchar('*');
+                else
+                    putchar(' ');
+            }
+            putchar('\n');
+        }
+    }
+    else if (type == 2)
+    {
+        for (int i = 0; i < 2*n-1; i++)
+        {
+            int k = (i < n) ? i : 2*n-2-i;
+            for (int j = 0; j < n-1-k; j++)
+                putchar(' ');
+            putchar('*');
+            if (k > 0)
+            {
+                for (int j = 0; j < 2*k-1; j++)
+                    putchar(' ');
+                putchar('*');
+            }
+            putchar('\n');
+        }
+    }
+    return 0;
+}
+
+№9. Перевод из двоичной системы в десятичную
+
+#include <stdio.h>
+
+int main(void)
+{
+    long long n, result = 0, power = 1;
+    if (scanf("%lld", &n) != 1) return 1;
+    while (n > 0)
+    {
+        result += (n % 10) * power;
+        power *= 2;
+        n /= 10;
+    }
+    printf("%lld", result);
+    return 0;
+}
